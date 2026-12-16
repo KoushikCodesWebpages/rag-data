@@ -1,0 +1,61 @@
+name: Collect Failed GitHub Actions Jobs
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_per_cat:
+        description: "Target jobs per category (65 x 5 = 325 total)"
+        required: false
+        default: "65"
+      max_per_repo:
+        description: "Max jobs per repository (prevents repo skew)"
+        required: false
+        default: "18"
+      target_diff_subset:
+        description: "Target code-diff verified jobs"
+        required: false
+        default: "75"
+  schedule:
+    # Run every 6 hours to accumulate fresh failed runs before logs expire
+    - cron: "0 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run dataset collector
+        env:
+          # Uses GH_PAT secret if configured (5,000 req/hr), otherwise falls back to GITHUB_TOKEN (1,000 req/hr)
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          uv run python -m src.collect_dataset \
+            --target-per-cat "${{ github.event.inputs.target_per_cat || '65' }}" \
+            --max-per-repo "${{ github.event.inputs.max_per_repo || '18' }}" \
+            --target-diff-subset "${{ github.event.inputs.target_diff_subset || '75' }}"
+
+      - name: Upload collected dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataset-jobs
+          path: data/dataset_jobs.jsonl
+
+      - name: Commit updated dataset to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/dataset_jobs.jsonl
+          git diff --staged --quiet || git commit -m "chore(data): update collected failed CI jobs"
+          git push

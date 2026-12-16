@@ -1,0 +1,56 @@
+{
+  "total_jobs": 323,
+  "unique_incidents": 323,
+  "unique_repos": 100,
+  "diff_verified_jobs": 117,
+  "category_counts": {
+    "Quality": 65,
+    "Testing": 65,
+    "Environment/Configuration": 63,
+    "Compilation": 65,
+    "GitHub Issues": 65
+  },
+  "source_counts": {
+    "lca-ci-builds-repair": 117,
+    "logchunks": 206
+  },
+  "language_counts": {
+    "Python": 127,
+    "Rust": 20,
+    "Lua": 20,
+    "C++": 19,
+    "Shell": 18,
+    "TeX": 16,
+    "TypeScript": 12,
+    "VimL": 12,
+    "Lisp": 10,
+    "Elixir": 10,
+    "C#": 8,
+    "Objective-C": 8,
+    "Clojure": 7,
+    "Haskell": 6,
+    "CoffeeScript": 6
+  },
+  "top_5_repos": [
+    [
+      "BurntSushi/ripgrep",
+      10
+    ],
+    [
+      "electron/electron",
+      10
+    ],
+    [
+      "redox-os/redox",
+      9
+    ],
+    [
+      "mhinz/vim-galore",
+      9
+    ],
+    [
+      "martanne/vis",
+      9
+    ]
+  ]
+}

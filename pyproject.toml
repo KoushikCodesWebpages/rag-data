@@ -1,0 +1,20 @@
+[project]
+name = "ci-rag-diagnosis"
+version = "0.1.0"
+description = "Reproducible benchmark and Evidence-Quality Gated RAG (P4) for GitHub Actions build-failure diagnosis"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=2.30.1",
+    "requests>=2.32.0",
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.9.0",
+    "sentence-transformers>=3.0.0",
+    "faiss-cpu>=1.8.0",
+    "rank-bm25>=0.2.2",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.14.0",
+    "numpy>=1.26.0",
+    "matplotlib>=3.9.0",
+    "tqdm>=4.66.0",
+    "pyarrow>=26.0.1",
+]
