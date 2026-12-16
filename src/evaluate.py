@@ -169,7 +169,10 @@ def run_eval(
     limit: int | None,
 ) -> None:
     if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
-        raise SystemExit("ERROR: GEMINI_API_KEY not set in .env.")
+        if os.getenv("GEMINI_API_KEY_1"):
+            os.environ["GEMINI_API_KEY"] = os.environ["GEMINI_API_KEY_1"]
+        else:
+            raise SystemExit("ERROR: GEMINI_API_KEY not set in .env.")
 
     records = [json.loads(ln) for ln in dataset_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
     if limit:
